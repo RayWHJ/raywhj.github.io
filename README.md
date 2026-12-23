@@ -1,6 +1,6 @@
 # Hau Jet Wong — personal portfolio
 
-A quiet split profile portfolio in black, grey, and white. Includes light and dark themes, a desktop profile that stays visible while reading, mobile layouts, keyboard navigation, and active section links.
+A quiet split profile portfolio with a black left column and a white right column. Includes a desktop profile that stays visible while reading, mobile layouts, keyboard navigation, and active section links. On mobile, the black profile panel sits above the white content.
 
 The site is ordinary HTML, CSS, and JavaScript. There is no build step, account service, package installation, or paid dependency. About, Projects, Experience, Education, and Contact are set up. Project and experience sections are intentionally placeholders; no sample achievements, dates, projects, or contact information are published.
 
@@ -32,7 +32,7 @@ Official setup documentation:
 
 Edit **index.html**. Search for `EDIT:` comments to find the name, short introduction, biography, projects, experience, education, and public contact links. You can edit this file directly on GitHub; committing changes to your publishing branch updates the site automatically.
 
-The page works without JavaScript. The small scripts add theme switching, active navigation, and the current footer year. Theme preferences stay in the visitor's own browser. No analytics, external fonts, or tracking scripts are included.
+The page works without JavaScript. The small script adds active navigation and the current footer year. The black and white panels retain their colours regardless of the visitor's system appearance preference. No analytics, external fonts, or tracking scripts are included.
 
 ### Add a project
 
@@ -85,10 +85,9 @@ Add links to both `profile-bottom` and the Contact section as desired. Use your 
 
 ### Change the appearance
 
-- **assets/styles.css**: typography, spacing, colours, layout, mobile styles, and print styles. Colour values at the top control light mode; the dark colour values appear in two short groups immediately afterwards.
+- **assets/styles.css**: typography, spacing, colours, layout, mobile styles, and print styles. Colour values at the top control the white main column; the `.profile` rule controls the black left column and its light text.
 - **assets/favicon.svg**: the small `hw.` browser-tab icon.
-- **assets/theme.js**: loads a saved appearance preference before the page paints.
-- **assets/main.js**: theme toggle, active navigation, and footer year.
+- **assets/main.js**: active navigation and footer year.
 
 Keep the page title, description, social preview text, footer name, and icon in sync when changing your name. Update `robots.txt` and `sitemap.xml` if you change the domain.
 
@@ -99,7 +98,6 @@ index.html
 404.html
 assets/
   styles.css
-  theme.js
   main.js
   favicon.svg
 .nojekyll

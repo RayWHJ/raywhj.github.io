@@ -1,36 +1,6 @@
 (() => {
   'use strict';
 
-  const root = document.documentElement;
-  const themeButton = document.querySelector('.theme-toggle');
-  const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
-  const themeMeta = document.querySelector('meta[name="theme-color"]');
-
-  function updateTheme(theme) {
-    root.dataset.theme = theme;
-    if (themeButton) {
-      themeButton.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`);
-    }
-    if (themeMeta) themeMeta.setAttribute('content', theme === 'dark' ? '#141414' : '#fafafa');
-  }
-
-  updateTheme(root.dataset.theme || (systemTheme.matches ? 'dark' : 'light'));
-
-  if (themeButton) {
-    themeButton.hidden = false;
-    themeButton.addEventListener('click', () => {
-      const nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-      updateTheme(nextTheme);
-      try { localStorage.setItem('portfolio-theme', nextTheme); } catch (_) { /* Preference lasts for this page. */ }
-    });
-  }
-
-  systemTheme.addEventListener('change', (event) => {
-    let saved = null;
-    try { saved = localStorage.getItem('portfolio-theme'); } catch (_) { /* Follow system preference. */ }
-    if (saved !== 'light' && saved !== 'dark') updateTheme(event.matches ? 'dark' : 'light');
-  });
-
   const year = document.getElementById('copyright-year');
   if (year) year.textContent = String(new Date().getFullYear());
 
