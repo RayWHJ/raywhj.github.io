@@ -50,7 +50,7 @@ h1 { font-size: clamp(50px, 5.3vw, 70px); line-height: 1.05; letter-spacing: -.0
 .site-footer .monogram { margin-left: auto; }
 .text-link { display: inline-flex; align-items: center; gap: 6px; width: fit-content; color: var(--ink); font-size: 12px; font-weight: 500; }
 .text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
-.main-content { --content-width: 1200px; --content-gutter: clamp(24px, 4vw, 72px); --content-inset: max(var(--content-gutter), calc((100% - var(--content-width)) / 2)); min-width: 0; padding: var(--content-inset) calc(2 * var(--content-inset)) 34px var(--content-inset); background: #ffffff; }
+.main-content { --content-width: 1200px; --content-gutter: clamp(24px, 4vw, 72px); --content-inset: max(var(--content-gutter), calc((100% - var(--content-width)) / 2)); min-width: 0; padding: var(--content-inset) var(--content-inset) 34px; background: #ffffff; }
 .main-content > * { max-width: var(--content-width); margin-inline: auto; }
 .content-section { margin-bottom: 66px; scroll-margin-top: 48px; }
 .main-content > .content-section:last-of-type { margin-bottom: 0; }
