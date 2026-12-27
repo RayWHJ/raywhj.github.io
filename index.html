@@ -11,7 +11,7 @@
   <meta property="og:title" content="Wong Hau Jet — Artificial Intelligence">
   <meta property="og:description" content="Artificial Intelligence at NUS. Computer vision, robotics, and applied AI.">
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
-  <link rel="stylesheet" href="./assets/styles.css?v=7">
+  <link rel="stylesheet" href="./assets/styles.css?v=8">
   <script src="./assets/main.js?v=5" defer></script>
 </head>
 <body>
@@ -49,7 +49,7 @@
     <main id="main-content" class="main-content" tabindex="-1">
       <section id="about" class="content-section about-section" aria-labelledby="about-title">
         <div class="section-heading"><span aria-hidden="true">01</span><h2 id="about-title">About</h2></div>
-        <p class="lead">Hi, I’m Hau Jet.</p>
+        <p class="lead">Hi, I’m Ray.</p>
         <p>I’m an Artificial Intelligence undergraduate at the <a class="inline-link" href="https://www.nus.edu.sg/" target="_blank" rel="noopener noreferrer">National University of Singapore<span class="sr-only"> (opens in a new tab)</span></a>, working across computer vision, robotics, and applied AI.</p>
         <p>My experience spans microscopy image analysis, reinforcement learning for robotic manipulation, retrieval-augmented generation, and autonomous navigation.</p>
         <div class="interest-tags" aria-label="Areas of interest"><span>Applied AI</span><span>Computer vision</span><span>Robotics</span></div>
@@ -123,7 +123,7 @@
           </article>
           <article class="work-item">
             <button class="work-card" type="button" data-project="leap" aria-haspopup="dialog" aria-labelledby="leap-card-title" aria-describedby="leap-card-description">
-              <span class="work-image work-image--poster"><img src="./assets/odyssey-poster.png" alt="Odyssey research poster: evaluating neural network architectures for reinforcement learning-based dexterous manipulation" width="1600" height="1132" loading="lazy"></span>
+              <span class="work-image"><img src="./assets/dexterous-manipulation.webp" alt="LEAP robotic hand manipulating a white cube in simulation" width="837" height="495" loading="lazy"></span>
               <span class="work-body"><span class="work-category">Research · May–Jul 2026</span><span class="work-title" id="leap-card-title">Learning Dexterous Manipulation</span><span class="work-description" id="leap-card-description">Reinforcement learning for object grasping and in-hand rotation with the LEAP Hand.</span><span class="work-action">View project <span aria-hidden="true">↗</span></span></span>
             </button>
           </article>
@@ -144,10 +144,7 @@
           </article>
           <article class="work-item">
             <button class="work-card" type="button" data-project="saf" aria-haspopup="dialog" aria-labelledby="saf-card-title" aria-describedby="saf-card-description">
-              <span class="work-image">
-                <span class="image-corner">Optimization · Sustainability</span>
-                <span class="image-placeholder"><svg viewBox="0 0 32 32" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="m8 8 16 5-6 12-10-17m0 0 1 16 15-11"></path><circle cx="8" cy="8" r="3" fill="#f1f1f1"></circle><circle cx="24" cy="13" r="3" fill="#f1f1f1"></circle><circle cx="18" cy="25" r="3" fill="#f1f1f1"></circle><circle cx="9" cy="24" r="3" fill="#f1f1f1"></circle></svg><span>Supply chain optimization</span></span>
-              </span>
+              <span class="work-image work-image--map"><img src="./assets/saf-network.webp" alt="SAF network map connecting biomass sites, depots, refineries, and airports across Kalimantan" width="1916" height="822" loading="lazy"></span>
               <span class="work-body"><span class="work-category">Hackathon · Autonomous SG 2026</span><span class="work-title" id="saf-card-title">SAF Supply Chain Optimizer</span><span class="work-description" id="saf-card-description">Planning fuel facilities and transport flows across Kalimantan, with an interactive network dashboard.</span><span class="work-action">View project &amp; demo <span aria-hidden="true">↗</span></span></span>
             </button>
           </article>
@@ -208,7 +205,13 @@
       <figcaption><a class="inline-link" href="./assets/odyssey-poster.pdf" target="_blank" rel="noopener noreferrer">Read the full research poster (PDF)<span class="sr-only"> (opens in a new tab)</span></a></figcaption>
     </figure>
     <p>Exploring reinforcement learning for dexterous manipulation with the LEAP Hand.</p><ul class="entry-details"><li>Studied multilayer perceptron neural networks for robotic manipulation.</li><li>Trained object-grasping and in-hand rotation models in Isaac Gym over more than 2,500 epochs.</li><li>Compared six neural network architectures to investigate training behaviour.</li></ul><div class="entry-tags"><span>Reinforcement learning</span><span>Isaac Gym</span><span>LEAP Hand</span></div></template>
-  <template id="project-microscopy"><p class="dialog-meta">Internship project · Mechanobiology Institute, NUS · Sep 2026–Present</p><p>Improving the usability and reliability of AI-assisted microscopy image analysis for biologists.</p><ul class="entry-details"><li>Working on a Python-based pipeline for cell segmentation and cell-cell junction analysis.</li><li>Improving inference speed, error handling, and batch processing.</li><li>Building image upload, parameter selection, progress feedback, and result export into a GUI/web interface.</li><li>Collaborating on usability testing and writing setup and user documentation.</li></ul><div class="entry-tags"><span>Python</span><span>Microscopy</span><span>Scientific software</span></div></template>
+  <template id="project-microscopy">
+    <p class="dialog-meta">Internship project · Mechanobiology Institute, NUS · Sep 2026–Present</p>
+    <figure class="project-media">
+      <img class="project-screenshot" src="./assets/microscopy-thumbnail.webp" alt="Microscopy analysis interface with image uploads, cell outlines, and a cell measurements table" width="1552" height="1022">
+      <figcaption>Image upload, cell segmentation overlays, and measurements in the microscopy analysis interface.</figcaption>
+    </figure>
+    <p>Improving the usability and reliability of AI-assisted microscopy image analysis for biologists.</p><ul class="entry-details"><li>Working on a Python-based pipeline for cell segmentation and cell-cell junction analysis.</li><li>Improving inference speed, error handling, and batch processing.</li><li>Building image upload, parameter selection, progress feedback, and result export into a GUI/web interface.</li><li>Collaborating on usability testing and writing setup and user documentation.</li></ul><div class="entry-tags"><span>Python</span><span>Microscopy</span><span>Scientific software</span></div></template>
   <template id="project-tiktok">
     <p class="dialog-meta">Team hackathon project · TikTok TechJam</p>
     <p>An autonomous ML research agent for recommender systems, automating the loop from an experiment idea to a measured result.</p>
@@ -223,6 +226,10 @@
   </template>
   <template id="project-saf">
     <p class="dialog-meta">Team hackathon project · Autonomous SG 2026 · Airbus Challenge #3</p>
+    <figure class="project-media">
+      <img class="project-screenshot" src="./assets/saf-network.webp" alt="SAF network dashboard showing fuel transport routes and facility locations in Kalimantan" width="1916" height="822">
+      <figcaption>Biomass sites, fuel facilities, airports, and the material flows between them.</figcaption>
+    </figure>
     <p>A Sustainable Aviation Fuel (SAF) supply chain optimizer that plans depot and refinery locations, facility sizes, and material flows across Kalimantan.</p>
     <ul class="entry-details">
       <li>Formulates facility placement and transport flows as a mixed-integer linear program, minimizing annualized capital, operating, and logistics costs.</li>
