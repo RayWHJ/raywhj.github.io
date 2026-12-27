@@ -11,8 +11,8 @@
   <meta property="og:title" content="Wong Hau Jet — Artificial Intelligence">
   <meta property="og:description" content="Artificial Intelligence at NUS. Computer vision, robotics, and applied AI.">
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
-  <link rel="stylesheet" href="./assets/styles.css?v=8">
-  <script src="./assets/main.js?v=5" defer></script>
+  <link rel="stylesheet" href="./assets/styles.css?v=9">
+  <script src="./assets/main.js?v=6" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -135,16 +135,13 @@
           </article>
           <article class="work-item">
             <button class="work-card" type="button" data-project="tiktok" aria-haspopup="dialog" aria-labelledby="tiktok-card-title" aria-describedby="tiktok-card-description">
-              <span class="work-image">
-                <span class="image-corner">LLM agents · Recommender systems</span>
-                <span class="image-placeholder"><svg viewBox="0 0 32 32" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="m11 10-6 6 6 6m10-12 6 6-6 6m-3-16-4 20"></path></svg><span>ML experiment automation</span></span>
-              </span>
+              <span class="work-image work-image--diagram"><img src="./assets/ml-agent-thumbnail.svg" alt="Proposed active improve loop: orchestrator, research, code generation, training and evaluation, and selection with feedback" width="1600" height="1000" loading="lazy"></span>
               <span class="work-body"><span class="work-category">Hackathon · TikTok TechJam</span><span class="work-title" id="tiktok-card-title">Autonomous ML Research Agent</span><span class="work-description" id="tiktok-card-description">An LLM-guided agent that proposes, implements, and evaluates improvements to video recommendations.</span><span class="work-action">View project <span aria-hidden="true">↗</span></span></span>
             </button>
           </article>
           <article class="work-item">
             <button class="work-card" type="button" data-project="saf" aria-haspopup="dialog" aria-labelledby="saf-card-title" aria-describedby="saf-card-description">
-              <span class="work-image work-image--map"><img src="./assets/saf-network.webp" alt="SAF network map connecting biomass sites, depots, refineries, and airports across Kalimantan" width="1916" height="822" loading="lazy"></span>
+              <span class="work-image work-image--letterbox"><img src="./assets/saf-thumbnail.webp" alt="SAF dashboard showing annual cost, cost breakdown, and facilities built" width="1910" height="757" loading="lazy"></span>
               <span class="work-body"><span class="work-category">Hackathon · Autonomous SG 2026</span><span class="work-title" id="saf-card-title">SAF Supply Chain Optimizer</span><span class="work-description" id="saf-card-description">Planning fuel facilities and transport flows across Kalimantan, with an interactive network dashboard.</span><span class="work-action">View project &amp; demo <span aria-hidden="true">↗</span></span></span>
             </button>
           </article>
@@ -214,6 +211,10 @@
     <p>Improving the usability and reliability of AI-assisted microscopy image analysis for biologists.</p><ul class="entry-details"><li>Working on a Python-based pipeline for cell segmentation and cell-cell junction analysis.</li><li>Improving inference speed, error handling, and batch processing.</li><li>Building image upload, parameter selection, progress feedback, and result export into a GUI/web interface.</li><li>Collaborating on usability testing and writing setup and user documentation.</li></ul><div class="entry-tags"><span>Python</span><span>Microscopy</span><span>Scientific software</span></div></template>
   <template id="project-tiktok">
     <p class="dialog-meta">Team hackathon project · TikTok TechJam</p>
+    <figure class="project-media">
+      <img class="project-screenshot" src="./assets/ml-agent-thumbnail.svg" alt="Simplified proposed active improve loop for the autonomous ML research agent" width="1600" height="1000">
+      <figcaption>Proposed active improve loop.</figcaption>
+    </figure>
     <p>An autonomous ML research agent for recommender systems, automating the loop from an experiment idea to a measured result.</p>
     <ul class="entry-details">
       <li>Uses an LLM to propose hypotheses, generate focused code changes, run candidates, and reflect on the results in an AIDE-style refinement loop.</li>
@@ -226,10 +227,33 @@
   </template>
   <template id="project-saf">
     <p class="dialog-meta">Team hackathon project · Autonomous SG 2026 · Airbus Challenge #3</p>
-    <figure class="project-media">
-      <img class="project-screenshot" src="./assets/saf-network.webp" alt="SAF network dashboard showing fuel transport routes and facility locations in Kalimantan" width="1916" height="822">
-      <figcaption>Biomass sites, fuel facilities, airports, and the material flows between them.</figcaption>
-    </figure>
+    <div class="project-media project-gallery" data-gallery role="region" aria-roledescription="carousel" aria-label="SAF project screenshots">
+      <figure class="gallery-slide" data-gallery-slide>
+        <div class="gallery-image-frame"><img src="./assets/saf-overview.webp" alt="SAF dashboard showing annual cost, cost breakdown, and counts of depots and refineries" width="1881" height="767"></div>
+        <figcaption>Annual cost and facility summary.</figcaption>
+      </figure>
+      <figure class="gallery-slide" data-gallery-slide hidden>
+        <div class="gallery-image-frame"><img src="./assets/saf-network.webp" alt="SAF network map showing biomass sites, facilities, airports, and fuel transport routes" width="1916" height="822"></div>
+        <figcaption>Network routes and facilities across Kalimantan.</figcaption>
+      </figure>
+      <figure class="gallery-slide" data-gallery-slide hidden>
+        <div class="gallery-image-frame"><img src="./assets/saf-facilities.webp" alt="Facility coordinates table with facility type, size, latitude, longitude, and throughput" width="1872" height="661"></div>
+        <figcaption>Facility coordinates and throughput.</figcaption>
+      </figure>
+      <div class="gallery-toolbar">
+        <button class="gallery-button" type="button" data-gallery-prev aria-label="Previous image">←</button>
+        <div class="gallery-pagination">
+          <div class="gallery-dots" role="group" aria-label="Choose an image">
+            <button class="gallery-dot" type="button" data-gallery-go="0" aria-label="Show image 1: annual cost and facilities" aria-current="true"></button>
+            <button class="gallery-dot" type="button" data-gallery-go="1" aria-label="Show image 2: network map"></button>
+            <button class="gallery-dot" type="button" data-gallery-go="2" aria-label="Show image 3: facility table"></button>
+          </div>
+          <p class="gallery-status" data-gallery-status aria-live="polite" aria-atomic="true">1 of 3</p>
+        </div>
+        <button class="gallery-button" type="button" data-gallery-next aria-label="Next image">→</button>
+      </div>
+      <p class="gallery-hint">Use the arrows or your keyboard’s left and right keys to browse.</p>
+    </div>
     <p>A Sustainable Aviation Fuel (SAF) supply chain optimizer that plans depot and refinery locations, facility sizes, and material flows across Kalimantan.</p>
     <ul class="entry-details">
       <li>Formulates facility placement and transport flows as a mixed-integer linear program, minimizing annualized capital, operating, and logistics costs.</li>

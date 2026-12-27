@@ -40,6 +40,44 @@
   const closeButton = dialog?.querySelector('.dialog-close');
   let previouslyFocused = null;
   let previousOverflow = '';
+  let destroyGalleries = () => {};
+
+  function initializeGalleries(root) {
+    const cleanups = [];
+    root.querySelectorAll('[data-gallery]').forEach((gallery) => {
+      const slides = Array.from(gallery.querySelectorAll('[data-gallery-slide]'));
+      const dots = Array.from(gallery.querySelectorAll('[data-gallery-go]'));
+      const status = gallery.querySelector('[data-gallery-status]');
+      if (!slides.length) return;
+      let current = 0;
+
+      function showSlide(index) {
+        current = (index + slides.length) % slides.length;
+        slides.forEach((slide, i) => { slide.hidden = i !== current; });
+        dots.forEach((dot, i) => {
+          if (i === current) dot.setAttribute('aria-current', 'true');
+          else dot.removeAttribute('aria-current');
+        });
+        if (status) status.textContent = `${current + 1} of ${slides.length}`;
+      }
+
+      gallery.querySelector('[data-gallery-prev]')?.addEventListener('click', () => showSlide(current - 1));
+      gallery.querySelector('[data-gallery-next]')?.addEventListener('click', () => showSlide(current + 1));
+      dots.forEach((dot) => dot.addEventListener('click', () => showSlide(Number(dot.dataset.galleryGo))));
+
+      const onKeyDown = (event) => {
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+          event.preventDefault();
+          showSlide(current + (event.key === 'ArrowRight' ? 1 : -1));
+        }
+      };
+      dialog.addEventListener('keydown', onKeyDown);
+      cleanups.push(() => dialog.removeEventListener('keydown', onKeyDown));
+      showSlide(0);
+    });
+    return () => cleanups.forEach((cleanup) => cleanup());
+  }
 
   if (dialog && title && body && closeButton) {
     document.querySelectorAll('[data-project]').forEach((card) => {
@@ -50,6 +88,8 @@
         previouslyFocused = document.activeElement;
         title.textContent = cardTitle.textContent;
         body.replaceChildren(template.content.cloneNode(true));
+        destroyGalleries();
+        destroyGalleries = initializeGalleries(body);
         dialog.classList.toggle('media-dialog', Boolean(body.querySelector('.project-media')));
         previousOverflow = document.body.style.overflow;
         document.body.style.overflow = 'hidden';
@@ -70,6 +110,8 @@
       if (event.target === dialog && (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom)) dialog.close();
     });
     dialog.addEventListener('close', () => {
+      destroyGalleries();
+      destroyGalleries = () => {};
       body.querySelectorAll('video').forEach((video) => {
         video.pause();
         video.currentTime = 0;

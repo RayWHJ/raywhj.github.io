@@ -1,0 +1,73 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Autonomous ML Research Agent — simplified architecture</title>
+  <desc id="desc">Proposed active improve loop: the orchestrator chooses an experiment; research proposes an idea; code generation writes and checks a candidate; training and evaluation measure it; selection records the outcome and feeds the next experiment.</desc>
+  <metadata>Source: RayWHJ/TikTokTechJam, revision 2f1936d7c3f08af9236d01e8c193aa2b47256d40. Simplified thumbnail based on the repository improve path.</metadata>
+  <defs>
+    <style>text { font-family: "DejaVu Sans", Arial, sans-serif; }</style>
+    <marker id="flow" viewBox="0 0 10 10" markerWidth="15" markerHeight="15" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L10 5L0 10Z" fill="#42668b" />
+    </marker>
+    <marker id="feedback" viewBox="0 0 10 10" markerWidth="15" markerHeight="15" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L10 5L0 10Z" fill="#2c8073" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1600" height="1000" rx="0" fill="#ffffff" stroke="none" stroke-width="2" />
+  <text x="70" y="79" font-size="43" font-weight="700" fill="#263a4d" text-anchor="start">Autonomous ML Research Agent</text>
+  <text x="72" y="132" font-size="25" font-weight="400" fill="#667c90" text-anchor="start">Research, code generation and evaluation</text>
+  <rect x="1040" y="42" width="490" height="53" rx="26" fill="#eef5f1" stroke="#b7d1c2" stroke-width="2" />
+  <text x="1285" y="76" font-size="18" font-weight="700" fill="#407662" text-anchor="middle">PROPOSED ACTIVE IMPROVE LOOP</text>
+  <rect x="55" y="185" width="1490" height="775" rx="26" fill="#f4f8fd" stroke="#a7bfd5" stroke-width="2" />
+  <text x="97" y="227" font-size="18" font-weight="700" fill="#617b94" text-anchor="start">AUTONOMOUS EXPERIMENT LOOP</text>
+  <path d="M570 330H310Q300 330 300 340V485" fill="none" stroke="#42668b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flow)" />
+  <path d="M500 575H600" fill="none" stroke="#42668b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flow)" />
+  <path d="M1000 575H1100" fill="none" stroke="#42668b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flow)" />
+  <path d="M1300 665V840Q1300 850 1290 850H1030" fill="none" stroke="#42668b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flow)" />
+  <path d="M570 850H85Q75 850 75 840V255Q75 245 85 245H790Q800 245 800 255V260" fill="none" stroke="#2c8073" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#feedback)" />
+  <text x="310" y="834" font-size="22" font-weight="600" fill="#2c8073" text-anchor="middle">Feedback</text>
+  <rect x="570" y="260" width="460" height="140" rx="20" fill="#eaf2fb" stroke="#a7bfd5" stroke-width="2" />
+  <circle cx="606" cy="295" r="20" fill="#42668b" />
+  <text x="606" y="303" font-size="24" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+  <text x="645" y="307" font-size="31" font-weight="700" fill="#263a4d" text-anchor="start">Orchestrator</text>
+  <g transform="translate(602 339)" fill="none" stroke="#42668b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="12" y="0" width="12" height="10" rx="2" />
+    <rect x="0" y="26" width="12" height="10" rx="2" />
+    <rect x="24" y="26" width="12" height="10" rx="2" />
+    <path d="M18 10v8H6v8m12-8h12v8" />
+  </g>
+  <text x="654" y="369" font-size="22" font-weight="400" fill="#52697d" text-anchor="start">Choose next experiment</text>
+  <rect x="100" y="485" width="400" height="180" rx="20" fill="#f1ecfb" stroke="#c4b4df" stroke-width="2" />
+  <circle cx="136" cy="520" r="20" fill="#8363a7" />
+  <text x="136" y="528" font-size="24" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+  <text x="175" y="532" font-size="31" font-weight="700" fill="#263a4d" text-anchor="start">Research</text>
+  <g transform="translate(132 604)" fill="none" stroke="#8363a7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="14" cy="14" r="11" />
+    <path d="m22 22 12 12m-25-20h10m-10 6h7" />
+  </g>
+  <text x="184" y="634" font-size="22" font-weight="400" fill="#52697d" text-anchor="start">Diagnose + propose</text>
+  <rect x="600" y="485" width="400" height="180" rx="20" fill="#edf4fc" stroke="#abc0d9" stroke-width="2" />
+  <circle cx="636" cy="520" r="20" fill="#4e739b" />
+  <text x="636" y="528" font-size="24" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+  <text x="675" y="532" font-size="31" font-weight="700" fill="#263a4d" text-anchor="start">Generate code</text>
+  <g transform="translate(632 604)" fill="none" stroke="#4e739b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m11 7-9 11 9 11m14-22 9 11-9 11m-4-25-6 28" />
+  </g>
+  <text x="684" y="634" font-size="22" font-weight="400" fill="#52697d" text-anchor="start">Write + check + repair</text>
+  <rect x="1100" y="485" width="400" height="180" rx="20" fill="#eaf5ef" stroke="#a9c8b7" stroke-width="2" />
+  <circle cx="1136" cy="520" r="20" fill="#48846a" />
+  <text x="1136" y="528" font-size="24" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+  <text x="1175" y="532" font-size="31" font-weight="700" fill="#263a4d" text-anchor="start">Train &amp; evaluate</text>
+  <g transform="translate(1132 604)" fill="none" stroke="#48846a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 2v32h33M9 27V17m10 10V10m10 17V3" />
+  </g>
+  <text x="1184" y="634" font-size="22" font-weight="400" fill="#52697d" text-anchor="start">Run + measure</text>
+  <rect x="570" y="780" width="460" height="140" rx="20" fill="#f8f0e7" stroke="#d9c1a7" stroke-width="2" />
+  <circle cx="606" cy="815" r="20" fill="#9b7853" />
+  <text x="606" y="823" font-size="24" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+  <text x="645" y="827" font-size="31" font-weight="700" fill="#263a4d" text-anchor="start">Select &amp; remember</text>
+  <g transform="translate(602 859)" fill="none" stroke="#9b7853" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="18" cy="18" r="16" />
+    <path d="m10 18 6 6 12-14" />
+  </g>
+  <text x="654" y="889" font-size="22" font-weight="400" fill="#52697d" text-anchor="start">Compare + keep + record</text>
+</svg>
