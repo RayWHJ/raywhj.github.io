@@ -51,7 +51,7 @@ h1 { font-size: clamp(50px, 5.3vw, 70px); line-height: 1.05; letter-spacing: -.0
 .text-link { display: inline-flex; align-items: center; gap: 6px; width: fit-content; color: var(--ink); font-size: 12px; font-weight: 500; }
 .text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 .main-content { --content-width: 1200px; --content-gutter: clamp(24px, 4vw, 72px); --content-inset: max(var(--content-gutter), calc((100% - var(--content-width)) / 2)); min-width: 0; padding: var(--content-inset) var(--content-inset) 34px; background: #ffffff; }
-.main-content > * { max-width: var(--content-width); margin-inline: auto; }
+.main-content > * { max-width: 760px; margin-inline: 0; }
 .content-section { margin-bottom: 66px; scroll-margin-top: 48px; }
 .main-content > .content-section:last-of-type { margin-bottom: 0; }
 .section-heading { display: flex; align-items: baseline; gap: 12px; margin-bottom: 25px; }
@@ -66,9 +66,9 @@ h1 { font-size: clamp(50px, 5.3vw, 70px); line-height: 1.05; letter-spacing: -.0
 .interest-tags span, .entry-tags span { padding: 3px 9px; border: 1px solid var(--line); border-radius: 3px; color: var(--muted); font-size: 10px; line-height: 1.5; }
 .entry-tags { margin-top: 14px; }
 .education-entry { padding-top: 20px; border-top: 1px solid var(--line); }
-.has-entry-logo { position: relative; padding-left: 60px; }
-.entry-logo { position: absolute; top: 0; left: 0; display: block; width: 44px; height: 44px; overflow: hidden; border: 1px solid var(--line); border-radius: 50%; background: #fafafa; }
-.entry-logo img { display: block; width: 100%; height: 100%; padding: 6px; object-fit: contain; }
+.has-entry-logo { position: relative; padding-left: 82px; }
+.entry-logo { position: absolute; top: 0; left: 0; display: block; width: 66px; height: 66px; overflow: hidden; border: 1.5px solid var(--line); border-radius: 50%; background: #fafafa; }
+.entry-logo img { display: block; width: 100%; height: 100%; padding: 9px; object-fit: contain; }
 .education-entry > .entry-logo { top: 20px; }
 .activity-entry > .entry-logo { top: 19px; }
 .entry-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 20px; }
@@ -77,10 +77,10 @@ h3 { font-size: 16px; line-height: 1.5; letter-spacing: -.02em; }
 .degree { margin-top: 6px; font-size: 13px; color: var(--ink); }
 .small-label { margin-top: 20px; margin-bottom: 6px; color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .1em; }
 .coursework { font-size: 12px; line-height: 1.9; }
-.experience-timeline { list-style: none; padding: 0; margin-left: 22px; border-left: 1px solid #d6d6d6; }
-.timeline-item { position: relative; padding: 0 0 32px 37px; }
+.experience-timeline { list-style: none; padding: 0; margin-left: 33px; border-left: 1px solid #d6d6d6; }
+.timeline-item { position: relative; padding: 0 0 32px 48px; }
 .timeline-item:last-child { padding-bottom: 0; }
-.timeline-item > .entry-logo { left: -23px; border-color: #cfcfcf; box-shadow: 0 0 0 5px var(--paper); }
+.timeline-item > .entry-logo { left: -34px; border-color: #cfcfcf; box-shadow: 0 0 0 5px var(--paper); }
 .timeline-item.current > .entry-logo { border-color: #8c8c8c; }
 .timeline-item h3 { margin-top: 6px; }
 .organisation { color: var(--ink); font-size: 12px; margin-top: 4px; }
