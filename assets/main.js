@@ -1,9 +1,6 @@
 (() => {
   'use strict';
 
-  const year = document.getElementById('copyright-year');
-  if (year) year.textContent = String(new Date().getFullYear());
-
   const sections = Array.from(document.querySelectorAll('main > section[id]'));
   const navigation = Array.from(document.querySelectorAll('.section-nav a'));
   let scheduled = false;
@@ -53,9 +50,17 @@
         previouslyFocused = document.activeElement;
         title.textContent = cardTitle.textContent;
         body.replaceChildren(template.content.cloneNode(true));
+        dialog.classList.toggle('media-dialog', Boolean(body.querySelector('.project-media')));
         previousOverflow = document.body.style.overflow;
         document.body.style.overflow = 'hidden';
         dialog.showModal();
+        const video = body.querySelector('video');
+        if (video) {
+          // Opening the card is the user gesture that starts playback.
+          // Native controls stay available if a browser declines autoplay.
+          const playback = video.play();
+          if (playback) playback.catch(() => {});
+        }
       });
     });
 
@@ -65,6 +70,15 @@
       if (event.target === dialog && (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom)) dialog.close();
     });
     dialog.addEventListener('close', () => {
+      body.querySelectorAll('video').forEach((video) => {
+        video.pause();
+        video.currentTime = 0;
+        video.removeAttribute('src');
+        video.querySelectorAll('source').forEach((source) => source.removeAttribute('src'));
+        video.load();
+      });
+      body.replaceChildren();
+      dialog.classList.remove('media-dialog');
       document.body.style.overflow = previousOverflow;
       previouslyFocused?.focus();
     });
