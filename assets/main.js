@@ -37,6 +37,7 @@
   const dialog = document.getElementById('project-dialog');
   const title = document.getElementById('project-dialog-title');
   const body = document.getElementById('project-dialog-body');
+  const actions = document.getElementById('project-dialog-actions');
   const closeButton = dialog?.querySelector('.dialog-close');
   let previouslyFocused = null;
   let previousOverflow = '';
@@ -48,6 +49,7 @@
       const slides = Array.from(gallery.querySelectorAll('[data-gallery-slide]'));
       const dots = Array.from(gallery.querySelectorAll('[data-gallery-go]'));
       const status = gallery.querySelector('[data-gallery-status]');
+      const caption = gallery.querySelector('[data-gallery-caption]');
       if (!slides.length) return;
       let current = 0;
 
@@ -59,6 +61,7 @@
           else dot.removeAttribute('aria-current');
         });
         if (status) status.textContent = `${current + 1} of ${slides.length}`;
+        if (caption) caption.textContent = slides[current].dataset.caption || '';
       }
 
       gallery.querySelector('[data-gallery-prev]')?.addEventListener('click', () => showSlide(current - 1));
@@ -88,6 +91,14 @@
         previouslyFocused = document.activeElement;
         title.textContent = cardTitle.textContent;
         body.replaceChildren(template.content.cloneNode(true));
+        if (actions) {
+          const projectLinks = Array.from(body.querySelectorAll('[data-project-action]'));
+          actions.replaceChildren(...projectLinks);
+          actions.hidden = !projectLinks.length;
+          body.querySelectorAll('.project-links').forEach((group) => {
+            if (!group.children.length) group.remove();
+          });
+        }
         destroyGalleries();
         destroyGalleries = initializeGalleries(body);
         dialog.classList.toggle('media-dialog', Boolean(body.querySelector('.project-media')));
@@ -120,6 +131,10 @@
         video.load();
       });
       body.replaceChildren();
+      if (actions) {
+        actions.replaceChildren();
+        actions.hidden = true;
+      }
       dialog.classList.remove('media-dialog');
       document.body.style.overflow = previousOverflow;
       previouslyFocused?.focus();
