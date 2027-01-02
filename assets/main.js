@@ -41,6 +41,7 @@
   const closeButton = dialog?.querySelector('.dialog-close');
   let previouslyFocused = null;
   let previousOverflow = '';
+  let previousRootOverflow = '';
   let destroyGalleries = () => {};
 
   function initializeGalleries(root) {
@@ -67,6 +68,47 @@
       gallery.querySelector('[data-gallery-prev]')?.addEventListener('click', () => showSlide(current - 1));
       gallery.querySelector('[data-gallery-next]')?.addEventListener('click', () => showSlide(current + 1));
       dots.forEach((dot) => dot.addEventListener('click', () => showSlide(Number(dot.dataset.galleryGo))));
+
+      const frame = gallery.querySelector('.gallery-image-frame');
+      if (frame) {
+        let gesture = null;
+        let suppressClick = false;
+        const onPointerDown = (event) => {
+          suppressClick = false;
+          if (event.pointerType !== 'touch') { gesture = null; return; }
+          gesture = event.isPrimary
+            ? { id: event.pointerId, x: event.clientX, y: event.clientY }
+            : null;
+        };
+        const onPointerUp = (event) => {
+          if (!gesture || gesture.id !== event.pointerId) return;
+          const dx = event.clientX - gesture.x;
+          const dy = event.clientY - gesture.y;
+          gesture = null;
+          if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+            showSlide(current + (dx < 0 ? 1 : -1));
+            // Ignore the compatibility click after a swipe so it advances once.
+            suppressClick = true;
+          }
+        };
+        const onPointerCancel = () => { gesture = null; };
+        const onClick = (event) => {
+          if (!suppressClick) return;
+          suppressClick = false;
+          event.preventDefault();
+          event.stopImmediatePropagation();
+        };
+        frame.addEventListener('pointerdown', onPointerDown, { passive: true });
+        window.addEventListener('pointerup', onPointerUp, { passive: true });
+        window.addEventListener('pointercancel', onPointerCancel, { passive: true });
+        frame.addEventListener('click', onClick, true);
+        cleanups.push(() => {
+          frame.removeEventListener('pointerdown', onPointerDown);
+          window.removeEventListener('pointerup', onPointerUp);
+          window.removeEventListener('pointercancel', onPointerCancel);
+          frame.removeEventListener('click', onClick, true);
+        });
+      }
 
       const onKeyDown = (event) => {
         if (event.altKey || event.ctrlKey || event.metaKey) return;
@@ -103,8 +145,11 @@
         destroyGalleries = initializeGalleries(body);
         dialog.classList.toggle('media-dialog', Boolean(body.querySelector('.project-media')));
         previousOverflow = document.body.style.overflow;
+        previousRootOverflow = document.documentElement.style.overflow;
         document.body.style.overflow = 'hidden';
+        document.documentElement.style.overflow = 'hidden';
         dialog.showModal();
+        body.scrollTop = 0;
         const video = body.querySelector('video');
         if (video) {
           // Opening the card is the user gesture that starts playback.
@@ -137,6 +182,7 @@
       }
       dialog.classList.remove('media-dialog');
       document.body.style.overflow = previousOverflow;
+      document.documentElement.style.overflow = previousRootOverflow;
       previouslyFocused?.focus();
     });
   }
