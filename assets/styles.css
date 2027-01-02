@@ -50,7 +50,7 @@ h1 { font-size: clamp(50px, 5.3vw, 70px); line-height: 1.05; letter-spacing: -.0
 .site-footer .monogram { margin-left: auto; }
 .text-link { display: inline-flex; align-items: center; gap: 6px; width: fit-content; color: var(--ink); font-size: 12px; font-weight: 500; }
 .text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
-.main-content { --content-width: 1200px; --content-gutter: clamp(24px, 4vw, 72px); --content-inset: max(var(--content-gutter), calc((100% - var(--content-width)) / 2)); min-width: 0; padding: var(--content-inset) var(--content-inset) 34px; background: #ffffff; }
+.main-content { --content-width: 1200px; --content-gutter: clamp(24px, 4vw, 72px); --content-inset: max(var(--content-gutter), calc((100% - var(--content-width)) / 2)); min-width: 0; padding: var(--content-inset) 24px 34px calc(2 * var(--content-inset)); background: #ffffff; }
 .main-content > * { max-width: 760px; margin-inline: 0; }
 .content-section { margin-bottom: 66px; scroll-margin-top: 48px; }
 .main-content > .content-section:last-of-type { margin-bottom: 0; }
@@ -67,16 +67,47 @@ h1 { font-size: clamp(50px, 5.3vw, 70px); line-height: 1.05; letter-spacing: -.0
 .entry-tags { margin-top: 14px; }
 .education-entry { padding-top: 20px; border-top: 1px solid var(--line); }
 .has-entry-logo { position: relative; padding-left: 82px; }
-.entry-logo { position: absolute; top: 0; left: 0; display: block; width: 66px; height: 66px; overflow: hidden; border: 1.5px solid var(--line); border-radius: 50%; background: #fafafa; }
-.entry-logo img { display: block; width: 100%; height: 100%; padding: 9px; object-fit: contain; }
+.entry-logo { position: absolute; top: 0; left: 0; display: block; width: 66px; height: 66px; overflow: hidden; border: 1.5px solid var(--line); border-radius: 50%; background: var(--entry-logo-background, #ffffff); }
+.entry-logo img { display: block; width: 100%; height: 100%; padding: 9px; object-fit: contain; background: var(--entry-logo-background, #ffffff); }
+.entry-logo--sport-festival { --entry-logo-background: #ffcc64; }
 .education-entry > .entry-logo { top: 20px; }
 .activity-entry > .entry-logo { top: 19px; }
 .entry-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 20px; }
 h3 { font-size: 16px; line-height: 1.5; letter-spacing: -.02em; }
 .entry-date { color: var(--muted); font-size: 11px; line-height: 1.8; }
+
+/* Fit the complete NUS shield to the inner edge of the existing circle. */
+.entry-logo > img[src*="/nus-crest.webp"]:only-child {
+  position: absolute;
+  left: 16.02594182%;
+  top: 13.31535238%;
+  width: 67.94811635%;
+  height: auto;
+  aspect-ratio: 167 / 213;
+  padding: 0;
+  background: transparent;
+}
 .degree { margin-top: 6px; font-size: 13px; color: var(--ink); }
 .small-label { margin-top: 20px; margin-bottom: 6px; color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .1em; }
 .coursework { font-size: 12px; line-height: 1.9; }
+
+/* Keep the circles at 66px while giving these logos more room. */
+.entry-logo > img[src*="/nus-rover.webp"]:only-child { padding: 0; object-fit: cover; }
+.entry-logo > img[src*="/temasek-hall.webp"]:only-child { padding: 6px; background: #ffffff; }
+.entry-logo > img[src*="/sport-festival.webp"]:only-child { padding: 3px; background: #ffcc64; }
+/* Scale the NUS shield around its enclosing-circle centre, with a safe border gap. */
+.entry-logo > img[src*="/nus-crest.webp"]:only-child {
+  --nus-crest-clearance: 3px;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(67.94811635% - 1.3589623271 * var(--nus-crest-clearance));
+  height: auto;
+  aspect-ratio: 167 / 213;
+  padding: 0;
+  transform: translate(-50%, -42.32956424%);
+  background: transparent;
+}
 .experience-timeline { list-style: none; padding: 0; margin-left: 33px; border-left: 1px solid #d6d6d6; }
 .timeline-item { position: relative; padding: 0 0 32px 48px; }
 .timeline-item:last-child { padding-bottom: 0; }
@@ -200,7 +231,7 @@ h3 { font-size: 16px; line-height: 1.5; letter-spacing: -.02em; }
   .section-nav { flex-direction: row; flex-wrap: wrap; gap: 8px 20px; margin-top: 24px; }
   .section-nav a { min-height: 32px; }
   .profile-bottom { padding-top: 0; margin-top: 25px; }
-  .main-content { --content-width: 680px; --content-gutter: 28px; padding-bottom: 28px; }
+  .main-content { --content-width: 680px; --content-gutter: 28px; padding-inline: var(--content-inset); padding-bottom: 28px; }
   .content-section { margin-bottom: 53px; scroll-margin-top: 30px; }
   .section-heading { margin-bottom: 22px; }
   .work-grid { gap: 19px; }
@@ -254,3 +285,5 @@ h3 { font-size: 16px; line-height: 1.5; letter-spacing: -.02em; }
   .content-section { margin-bottom: 30px; break-inside: avoid; }
   .work-card { break-inside: avoid; }
 }
+/* Give the NUS shield more room inside its existing circular logo slot. */
+.entry-logo img[src*="/nus-crest.webp"] { padding: 4px; }
