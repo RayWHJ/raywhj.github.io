@@ -11,7 +11,7 @@
   <meta property="og:title" content="Wong Hau Jet — Artificial Intelligence">
   <meta property="og:description" content="Artificial Intelligence at NUS. Computer vision, robotics, and applied AI.">
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
-  <link rel="stylesheet" href="./assets/styles.css?v=20">
+  <link rel="stylesheet" href="./assets/styles.css?v=21">
   <script src="./assets/main.js?v=7" defer></script>
 </head>
 <body>
@@ -49,10 +49,9 @@
     <main id="main-content" class="main-content" tabindex="-1">
       <section id="about" class="content-section about-section" aria-labelledby="about-title">
         <div class="section-heading"><span aria-hidden="true">01</span><h2 id="about-title">About</h2></div>
-        <p class="lead">Hi, I’m Ray.</p>
-        <p>I’m an Artificial Intelligence undergraduate at the <a class="inline-link" href="https://www.nus.edu.sg/" target="_blank" rel="noopener noreferrer">National University of Singapore<span class="sr-only"> (opens in a new tab)</span></a>, working across computer vision, robotics, and applied AI.</p>
-        <p>My experience spans microscopy image analysis, reinforcement learning for robotic manipulation, retrieval-augmented generation, and autonomous navigation.</p>
-        <div class="interest-tags" aria-label="Areas of interest"><span>Applied AI</span><span>Computer vision</span><span>Robotics</span></div>
+        <p>I'm a Year 2 Undergraduate studying Artificial Intelligence at <a class="inline-link" href="https://www.nus.edu.sg/" target="_blank" rel="noopener noreferrer">National University of Singapore<span class="sr-only"> (opens in a new tab)</span></a>, working across computer vision and applied AI.</p>
+        <p>My aspirations are to bring meaningful value through the technologies of machine learning and artificial intelligence.</p>
+        <div class="interest-tags" aria-label="Areas of interest"><span>Applied AI</span><span>Computing</span></div>
       </section>
 
       <section id="education" class="content-section" aria-labelledby="education-title">
@@ -61,17 +60,18 @@
           <span class="entry-logo" aria-hidden="true"><img src="./assets/logos/nus-crest.webp" alt="" width="66" height="66" loading="lazy" decoding="async"></span>
           <div class="entry-heading"><h3>National University of Singapore</h3><p class="entry-date">Aug 2025 — Present</p></div>
           <p class="degree">Bachelor of Computing in Artificial Intelligence</p>
+          <p class="degree degree--minor">Minor in Data Analytics</p>
           <p class="small-label">Relevant coursework</p>
-          <p class="coursework">Data Structures and Algorithms · Object Oriented Programming · Software Engineering · Artificial Intelligence</p>
+          <p class="coursework">Artificial Intelligence · Software Engineering · Data Structures and Algorithms · Object Oriented Programming</p>
         </article>
       </section>
 
       <section id="skills" class="content-section" aria-labelledby="skills-title">
         <div class="section-heading"><span aria-hidden="true">03</span><h2 id="skills-title">Skills</h2></div>
         <dl class="skills-list">
-          <div><dt>Languages &amp; web</dt><dd>Python · C · Java · JavaScript · SQL · HTML · CSS · SAS</dd></div>
-          <div><dt>AI &amp; robotics</dt><dd>Reinforcement learning · Multilayer perceptrons · RAG · Document embeddings · Vector databases · Isaac Gym · LEAP Hand</dd></div>
-          <div><dt>Computer vision</dt><dd>TrackNet-v2 · YOLO-v11 · Canny edge detection · Homography · Microscopy image analysis</dd></div>
+          <div><dt>Languages &amp; web</dt><dd>Python · Java · C · ROS 2 · JavaScript · SQL · HTML · CSS · SAS</dd></div>
+          <div><dt>AI &amp; robotics</dt><dd>Neural Networks · Reinforcement learning · RAG · Document embeddings · Vector databases · Isaac Gym · LEAP Hand</dd></div>
+          <div><dt>Computer vision</dt><dd>YOLO-v11 · TrackNet-v3 · Canny edge detection · Homography · Microscopy image analysis</dd></div>
           <div><dt>Engineering</dt><dd>Batch processing · Error handling · GUI/web interfaces · Usability testing · Technical documentation</dd></div>
         </dl>
       </section>
@@ -86,9 +86,9 @@
             <h3>Software Engineer Intern</h3>
             <p class="organisation">Mechanobiology Institute, NUS</p>
             <ul class="entry-details">
-              <li>Improving a Python-based AI pipeline for microscopy image analysis, including cell segmentation and cell-cell junctions, with a focus on inference speed, error handling, and batch processing.</li>
-              <li>Building a GUI/web interface with image upload, parameter selection, progress feedback, and result export for non-technical biologists.</li>
-              <li>Working with researchers on usability testing and writing setup and user documentation.</li>
+              <li>Building a GUI/web interface for a Python-based AI pipeline for cardiovascular cell image analysis.</li>
+              <li>Handling large image uploads while maintaining inference speed and data privacy.</li>
+              <li>Working with non-technical researchers on usability testing, setup and user documentation.</li>
             </ul>
             <div class="entry-tags"><span>Python</span><span>Image analysis</span><span>Scientific software</span></div>
           </li>
@@ -98,8 +98,8 @@
             <h3>Undergraduate Researcher</h3>
             <p class="organisation">NUS Odyssey Research Programme</p>
             <ul class="entry-details">
-              <li>Researched dexterous manipulation with the LEAP Hand using reinforcement learning and multilayer perceptron neural networks.</li>
-              <li>Trained grasping and in-hand rotation models in Isaac Gym over more than 2,500 epochs.</li>
+              <li>Researched dexterous manipulation with the LEAP Hand using reinforcement learning and multilayer perceptrons.</li>
+              <li>Trained grasping and in-hand rotation models in Isaac Gym over 2,500 epochs.</li>
               <li>Compared six neural network architectures to study and improve the training process.</li>
             </ul>
             <div class="entry-tags"><span>Reinforcement learning</span><span>Isaac Gym</span><span>LEAP Hand</span></div>
@@ -126,13 +126,19 @@
              and matching template below for a future project or hackathon. -->
         <div class="work-grid">
           <article class="work-item">
+            <button class="work-card" type="button" data-project="microscopy" aria-haspopup="dialog" aria-labelledby="microscopy-card-title" aria-describedby="microscopy-card-description">
+              <span class="work-image work-image--interface"><img src="./assets/microscopy-thumbnail.webp" alt="Cardiovascular cell analysis interface showing cell outlines, image uploads, and cell measurements" width="1552" height="1022" loading="lazy"></span>
+              <span class="work-body"><span class="work-category">Internship · Sep 2026–Present</span><span class="work-title" id="microscopy-card-title">Microscopy Analysis Interface</span><span class="work-description" id="microscopy-card-description">A GUI/web interface for Python-based AI analysis of cardiovascular cell images.</span><span class="work-action">View project <span aria-hidden="true">↗</span></span></span>
+            </button>
+          </article>
+          <article class="work-item">
             <button class="work-card" type="button" data-project="badminton" aria-haspopup="dialog" aria-labelledby="badminton-card-title" aria-describedby="badminton-card-description">
               <span class="work-image work-image--video">
                 <img src="./assets/badminton-thumbnail.webp" alt="Badminton player tracking with pose overlays and a court minimap" width="1917" height="1072" loading="lazy">
                 <span class="image-corner">Computer vision</span>
                 <span class="play-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M6.5 5v14l11-7z"></path></svg></span>
               </span>
-              <span class="work-body"><span class="work-category">Personal project · Aug–Oct 2026</span><span class="work-title" id="badminton-card-title">Badminton Vision Analytics</span><span class="work-description" id="badminton-card-description">Shuttle tracking, player movement, and a court minimap from real match footage.</span><span class="work-action">Watch demo <span aria-hidden="true">↗</span></span></span>
+              <span class="work-body"><span class="work-category">Personal project · Aug–Oct 2026</span><span class="work-title" id="badminton-card-title">Badminton Vision Analytics</span><span class="work-description" id="badminton-card-description">Player movement analysis and a court minimap from real match footage.</span><span class="work-action">Watch demo <span aria-hidden="true">↗</span></span></span>
             </button>
           </article>
           <article class="work-item">
@@ -142,21 +148,15 @@
             </button>
           </article>
           <article class="work-item">
-            <button class="work-card" type="button" data-project="microscopy" aria-haspopup="dialog" aria-labelledby="microscopy-card-title" aria-describedby="microscopy-card-description">
-              <span class="work-image work-image--interface"><img src="./assets/microscopy-thumbnail.webp" alt="Microscopy analysis interface showing cell outlines, image uploads, and cell measurements" width="1552" height="1022" loading="lazy"></span>
-              <span class="work-body"><span class="work-category">Internship · Sep 2026–Present</span><span class="work-title" id="microscopy-card-title">AI for Microscopy Analysis</span><span class="work-description" id="microscopy-card-description">An image-analysis pipeline and an accessible interface for non-technical biologists.</span><span class="work-action">View project <span aria-hidden="true">↗</span></span></span>
+            <button class="work-card" type="button" data-project="saf" aria-haspopup="dialog" aria-labelledby="saf-card-title" aria-describedby="saf-card-description">
+              <span class="work-image work-image--letterbox"><img src="./assets/saf-thumbnail.webp?v=2" alt="SAF dashboard showing annual cost, facilities built, and the Kalimantan supply network" width="962" height="846" loading="lazy"></span>
+              <span class="work-body"><span class="work-category">Hackathon · Oct 2026</span><span class="work-title" id="saf-card-title">SAF Supply Chain Optimizer</span><span class="work-description" id="saf-card-description">Planning fuel facilities and transport flows across Kalimantan, with an interactive network dashboard.</span><span class="work-action">View project &amp; demo <span aria-hidden="true">↗</span></span></span>
             </button>
           </article>
           <article class="work-item">
             <button class="work-card" type="button" data-project="tiktok" aria-haspopup="dialog" aria-labelledby="tiktok-card-title" aria-describedby="tiktok-card-description">
               <span class="work-image work-image--diagram"><img src="./assets/ml-agent-thumbnail.svg" alt="Proposed active improve loop: orchestrator, research, code generation, training and evaluation, and selection with feedback" width="1600" height="1000" loading="lazy"></span>
-              <span class="work-body"><span class="work-category">Hackathon · TikTok TechJam</span><span class="work-title" id="tiktok-card-title">Autonomous ML Research Agent</span><span class="work-description" id="tiktok-card-description">An LLM-guided agent that proposes, implements, and evaluates improvements to video recommendations.</span><span class="work-action">View project <span aria-hidden="true">↗</span></span></span>
-            </button>
-          </article>
-          <article class="work-item">
-            <button class="work-card" type="button" data-project="saf" aria-haspopup="dialog" aria-labelledby="saf-card-title" aria-describedby="saf-card-description">
-              <span class="work-image work-image--letterbox"><img src="./assets/saf-thumbnail.webp?v=2" alt="SAF dashboard showing annual cost, facilities built, and the Kalimantan supply network" width="962" height="846" loading="lazy"></span>
-              <span class="work-body"><span class="work-category">Hackathon · Autonomous SG 2026</span><span class="work-title" id="saf-card-title">SAF Supply Chain Optimizer</span><span class="work-description" id="saf-card-description">Planning fuel facilities and transport flows across Kalimantan, with an interactive network dashboard.</span><span class="work-action">View project &amp; demo <span aria-hidden="true">↗</span></span></span>
+              <span class="work-body"><span class="work-category">Hackathon · Aug 2026</span><span class="work-title" id="tiktok-card-title">Autonomous ML Research Agent</span><span class="work-description" id="tiktok-card-description">An LLM-guided agent that proposes, implements, and evaluates improvements to video recommendations.</span><span class="work-action">View project <span aria-hidden="true">↗</span></span></span>
             </button>
           </article>
         </div>
@@ -167,15 +167,30 @@
         <div class="section-heading"><span aria-hidden="true">06</span><h2 id="activities-title">Leadership &amp; Activities</h2></div>
         <article class="activity-entry has-entry-logo">
           <span class="entry-logo" aria-hidden="true"><img src="./assets/logos/nus-rover.webp" alt="" width="66" height="66" loading="lazy" decoding="async"></span>
-          <p class="entry-date">Oct 2026 — Present</p><h3>Autonomy Member</h3><p class="organisation">NUS Mars Rover Team</p><p>Implementing the rover’s autonomous navigation system for route tracking and obstacle detection.</p>
+          <p class="entry-date">Oct 2026 — Present</p><h3>Autonomy Member</h3><p class="organisation">NUS Mars Rover Team</p>
+          <ul class="entry-details">
+            <li>Implementing the rover’s autonomous navigation system for route tracking and obstacle detection.</li>
+            <li>Fine-tuning YOLO11s-OBB for astronaut perception and gesture detection.</li>
+            <li>Competing in the annual University Rover Challenge held in Utah, United States.</li>
+          </ul>
         </article>
         <article class="activity-entry has-entry-logo">
           <span class="entry-logo" aria-hidden="true"><img src="./assets/logos/temasek-hall.webp" alt="" width="66" height="66" loading="lazy" decoding="async"></span>
-          <p class="entry-date">Jul 2026 — Present</p><h3>Committee Head</h3><p class="organisation">Temasek Hall International Students</p><ul class="entry-details"><li>Managing administrative matters and coordinating check-in for international students.</li><li>Initiated orientations and tours informed by the difficulties previous student batches experienced.</li><li>Leading the committee in planning social events within the allocated budget.</li></ul>
+          <p class="entry-date">Jul 2026 — Present</p><h3>Committee Head</h3><p class="organisation">Temasek Hall International Students</p>
+          <ul class="entry-details">
+            <li>Managing administrative matters and check-ins for international students.</li>
+            <li>Leading the committee in planning social events within the allocated budget.</li>
+            <li>Initiated orientations and tours and improved them based on feedback from previous students.</li>
+          </ul>
         </article>
         <article class="activity-entry has-entry-logo">
           <span class="entry-logo entry-logo--sport-festival" aria-hidden="true"><img src="./assets/logos/sport-festival.webp" alt="" width="66" height="66" loading="lazy" decoding="async"></span>
-          <p class="entry-date">Dec 2025 — Jan 2026</p><h3>Event Organiser</h3><p class="organisation">NUS MSL &amp; NTU MSA Malaysian Sport Festival</p><p>Organised a badminton competition for Malaysian students from NUS and NTU, scheduling approximately 40 doubles teams while balancing time constraints and competitive fairness.</p>
+          <p class="entry-date">Dec 2025 — Jan 2026</p><h3>Event Organiser</h3><p class="organisation">NUS MSL &amp; NTU MSA Malaysian Sport Festival</p>
+          <ul class="entry-details">
+            <li>Organized a sport festival for Malaysian students from NUS and NTU.</li>
+            <li>Moderate over 160 participants across 7 sport categories.</li>
+            <li>Supervised scheduling of round robin and bracket matches with approximately 40 badminton teams while balancing time constraints and competitive fairness.</li>
+          </ul>
         </article>
       </section>
 
@@ -203,9 +218,16 @@
         <source src="./assets/badminton-demo.mp4" type="video/mp4">
         Your browser does not support embedded video. <a href="./assets/badminton-demo.mp4">Open the badminton demo</a>.
       </video>
-      <figcaption>Player and shuttle tracking with a court minimap. Use the video controls to pause, seek, or enter full screen.</figcaption>
+      <figcaption>Player tracking with a court minimap.</figcaption>
     </figure>
-    <p>A computer vision analytics system for badminton match footage, bringing shuttle movement, player positions, and court geometry together.</p><ul class="entry-details"><li>Implemented Canny edge detection and homography-based mapping for a 2D court minimap.</li><li>Used TrackNet-v2 for high-speed shuttle tracking in real match settings.</li><li>Optimised YOLO-v11 to record player movements from challenging camera positions.</li></ul><div class="entry-tags"><span>TrackNet-v2</span><span>YOLO-v11</span><span>Homography</span></div><a class="text-link dialog-project-link" href="https://github.com/RayWHJ/Badminton-Computer-Vision-Analytics-System" target="_blank" rel="noopener noreferrer" data-project-action>View repository <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></template>
+    <p>A computer vision analytics system for badminton match footage, combining player positions and court geometry.</p>
+    <ul class="entry-details">
+      <li>Implemented Canny edge detection and homography-based mapping for a 2D court minimap.</li>
+      <li>Utilized YOLO-v11 to record player movements from challenging camera positions.</li>
+      <li>Currently implementing TrackNetV3 for shuttle tracking.</li>
+    </ul>
+    <div class="entry-tags"><span>TrackNet v3</span><span>YOLO-v11</span><span>Homography</span></div>
+  </template>
   <template id="project-leap">
     <p class="dialog-meta">Research project · NUS Odyssey Research Programme · May–Jul 2026</p>
     <figure class="project-media">
@@ -214,16 +236,22 @@
       </a>
       <figcaption><a class="inline-link" href="./assets/odyssey-poster.pdf" target="_blank" rel="noopener noreferrer">Read the full research poster (PDF)<span class="sr-only"> (opens in a new tab)</span></a></figcaption>
     </figure>
-    <p>Exploring reinforcement learning for dexterous manipulation with the LEAP Hand.</p><ul class="entry-details"><li>Studied multilayer perceptron neural networks for robotic manipulation.</li><li>Trained object-grasping and in-hand rotation models in Isaac Gym over more than 2,500 epochs.</li><li>Compared six neural network architectures to investigate training behaviour.</li></ul><div class="entry-tags"><span>Reinforcement learning</span><span>Isaac Gym</span><span>LEAP Hand</span></div></template>
+    <p>Exploring reinforcement learning for dexterous manipulation with the LEAP Hand.</p><ul class="entry-details"><li>Studied multilayer perceptrons for robotic manipulation.</li><li>Trained object-grasping and in-hand rotation models in Isaac Gym over 2,500 epochs.</li><li>Compared six neural network architectures to investigate training behaviour.</li></ul><div class="entry-tags"><span>Reinforcement learning</span><span>Isaac Gym</span><span>LEAP Hand</span></div></template>
   <template id="project-microscopy">
     <p class="dialog-meta">Internship project · Mechanobiology Institute, NUS · Sep 2026–Present</p>
     <figure class="project-media">
-      <img class="project-screenshot" src="./assets/microscopy-thumbnail.webp" alt="Microscopy analysis interface with image uploads, cell outlines, and a cell measurements table" width="1552" height="1022">
-      <figcaption>Image upload, cell segmentation overlays, and measurements in the microscopy analysis interface.</figcaption>
+      <img class="project-screenshot" src="./assets/microscopy-thumbnail.webp" alt="Cardiovascular cell analysis interface with image uploads, cell outlines, and a cell measurements table" width="1552" height="1022">
+      <figcaption>Image upload, cell segmentation overlays, and measurements in the cardiovascular cell analysis interface.</figcaption>
     </figure>
-    <p>Improving the usability and reliability of AI-assisted microscopy image analysis for biologists.</p><ul class="entry-details"><li>Working on a Python-based pipeline for cell segmentation and cell-cell junction analysis.</li><li>Improving inference speed, error handling, and batch processing.</li><li>Building image upload, parameter selection, progress feedback, and result export into a GUI/web interface.</li><li>Collaborating on usability testing and writing setup and user documentation.</li></ul><div class="entry-tags"><span>Python</span><span>Microscopy</span><span>Scientific software</span></div></template>
+    <ul class="entry-details">
+      <li>Building a GUI/web interface for a Python-based AI pipeline for cardiovascular cell image analysis.</li>
+      <li>Handling large image uploads while maintaining inference speed and data privacy.</li>
+      <li>Working with non-technical researchers on usability testing, setup and user documentation.</li>
+    </ul>
+    <div class="entry-tags"><span>Python</span><span>Image analysis</span><span>Scientific software</span></div>
+  </template>
   <template id="project-tiktok">
-    <p class="dialog-meta">Team hackathon project · TikTok TechJam</p>
+    <p class="dialog-meta">Team hackathon project · TikTok TechJam · Aug 2026</p>
     <figure class="project-media">
       <a class="poster-link" href="./assets/ml-agent-architecture.svg" target="_blank" rel="noopener noreferrer" aria-label="Open Agent Architecture at full size (opens in a new tab)">
         <img class="project-screenshot" src="./assets/ml-agent-architecture.svg" alt="Agent Architecture: detailed proposed active improve loop, including research planning, code generation, execution, evaluation, memory, and external services" width="2400" height="1560">
@@ -241,7 +269,7 @@
     <a class="text-link dialog-project-link" href="https://github.com/RayWHJ/TikTokTechJam" target="_blank" rel="noopener noreferrer" data-project-action>View repository <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
   </template>
   <template id="project-saf">
-    <p class="dialog-meta">Team hackathon project · Autonomous SG 2026 · Airbus Challenge #3</p>
+    <p class="dialog-meta">Team hackathon project · Autonomous SG 2026 · Oct 2026 · Airbus Challenge #3</p>
     <div class="project-media project-gallery" data-gallery role="region" aria-roledescription="carousel" aria-label="SAF project screenshots">
       <figure class="gallery-stage">
         <div class="gallery-image-frame">
